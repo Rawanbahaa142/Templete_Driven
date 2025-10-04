@@ -1,0 +1,45 @@
+<div class="update-container">
+    <h2>Update Profile</h2>
+    <form #updateForm="ngForm" (ngSubmit)="onUpdate(updateForm)" novalidate>
+      <div class="form-group">
+        <label for="first_name">First Name:</label>
+        <input type="text" id="first_name" name="first_name" ngModel required [(ngModel)]="user.first_name" #firstName="ngModel">
+        @if(firstName.invalid && firstName.touched){
+        <div class="error">First name is required.</div>
+        }
+      </div>
+  
+      <div class="form-group">
+        <label for="last_name">Last Name:</label>
+        <input type="text" id="last_name" name="last_name" ngModel required [(ngModel)]="user.last_name" #lastName="ngModel">
+        @if(lastName.invalid && lastName.touched){
+        <div class="error">Last name is required.</div>
+        }
+      </div>
+  
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" ngModel required [(ngModel)]="user.phone" #phone="ngModel">
+        @if(phone.invalid && phone.touched){
+        <div class="error">Phone is required.</div>
+        }
+      </div>
+  
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" ngModel required email [(ngModel)]="user.email" #email="ngModel">
+        @if(email.invalid && email.touched){
+        <div class="error">
+            @if(email.errors?.['required']){
+            <span>Email is required.</span>
+            }
+            @if(email.errors?.['email']){
+            <span>Invalid email format.</span>
+            }
+        </div>
+        }
+      </div>
+  
+      <button type="submit" [disabled]="updateForm.invalid">Update Profile</button>
+    </form>
+  </div>
